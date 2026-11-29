@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>5th Ave Walking Club • The Flamboyance</title>
-  <!-- Version 1795952926151 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
@@ -75,19 +77,22 @@
       align-items: center;
     }
     .mascot-avatar {
-      width: 90px;
-      height: 95px;
+      width: 95px;
+      height: 100px;
       flex-shrink: 0;
-      border-radius: 50%;
-      border: 3px solid var(--gold);
-      background: #1e293b;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
-      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .mascot-avatar img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(245, 158, 11, 0.3));
     }
     .dispatch-content { flex: 1; }
     .dispatch-tag {
@@ -349,16 +354,23 @@
       position: relative;
     }
     .cel-avatar {
-      width: 120px;
-      height: 125px;
+      width: 130px;
+      height: 135px;
       margin: 0 auto 12px;
-      border-radius: 50%;
-      border: 4px solid var(--gold);
-      background: #1e293b;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .cel-avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .cel-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 24px rgba(245, 158, 11, 0.35));
+    }
     .cel-tag {
       display: inline-block;
       font-size: 11px;
@@ -395,31 +407,6 @@
     .cel-row:last-child { border-bottom: none; }
     .cel-row-left { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; }
     .cel-row-right { font-weight: 800; color: var(--gold); font-size: 12px; }
-        .btn-replay {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.35) 100%);
-      border: 2px solid var(--gold);
-      border-radius: 14px;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      padding: 12px 16px;
-      margin-top: 12px;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
-      transition: all 0.2s ease;
-    }
-    .btn-replay:hover, .btn-replay:active {
-      background: var(--gold);
-      color: #0b0f19;
-      transform: translateY(-1px);
-    }
-
     .btn-celebrate {
       width: 100%;
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
@@ -448,15 +435,15 @@
       <div class="cel-podium">
         <div class="cel-row">
           <div class="cel-row-left">🥇 1st Place (Grand Champion)</div>
-          <div class="cel-row-right" id="cel-first-place">Scott (Cool Flamingo 🕶️) — 79,477</div>
+          <div class="cel-row-right" id="cel-first-place">Scott (Cool Flamingo 🕶️ • 79,477 steps)</div>
         </div>
         <div class="cel-row">
           <div class="cel-row-left">🥈 2nd Place</div>
-          <div class="cel-row-right" id="cel-second-place">May (Fiery Flamingo 🔥) — 43,834</div>
+          <div class="cel-row-right" id="cel-second-place">May (Fiery Flamingo 🔥 • 43,834 steps)</div>
         </div>
         <div class="cel-row">
           <div class="cel-row-left">🥉 3rd Place</div>
-          <div class="cel-row-right" id="cel-third-place">Marcus (Royal Flamingo 👑) — 36,265</div>
+          <div class="cel-row-right" id="cel-third-place">Marcus (Royal Flamingo 👑 • 36,265 steps)</div>
         </div>
         
       </div>
@@ -471,14 +458,8 @@
     <p class="subtitle">United Neighborhood Fitness Challenge</p>
   </header>
 
-  <div style="padding: 16px 16px 0 16px;">
-    <button class="btn-replay" onclick="openCelebration()" style="margin: 0; font-size: 14px; padding: 14px 18px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0b0f19; font-weight: 800; border: none; box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4); text-transform: uppercase;">
-      🏆 REPLAY WEEK 3 WINNERS &amp; CONFETTI 🎉
-    </button>
-  </div>
-
   <div class="dispatch-card">
-    <div class="mascot-avatar">
+    <div class="mascot-avatar" onclick="cycleTinnyRoseCheer()" style="cursor: pointer;" title="Tap for a cheer!">
       <img src="madam_tinnyrose_wearing_kicks.png" alt="Madam TinnyRose">
     </div>
     <div class="dispatch-content">
@@ -487,9 +468,10 @@
       <div class="dispatch-bubble" id="mascot-speech">
         “Even if you start late, as long as you never give up—<span>keep going!</span>”
       </div>
-      <button class="btn-replay" onclick="openCelebration()">
-        🎉 REPLAY WEEK 3 WINNERS &amp; CONFETTI 🏆
-      </button>
+    <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 12px;">
+        <button type="button" onclick="cycleTinnyRoseCheer()" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f141e; border: none; font-size: 11px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35); display: inline-flex; align-items: center; gap: 4px;">📣 TAP FOR A CHEER ✨</button>
+        <button type="button" onclick="openCelebration()" style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🏆 REPLAY WEEK 3 WINNERS 🎉</button>
+      </div>
     </div>
   </div>
 
@@ -516,7 +498,7 @@
 
     <div class="form-group">
       <label>1. Select Your Name</label>
-      <select id="user-select">
+            <select id="user-select">
         <option value="Marcus">👑 Marcus (Royal Flamingo)</option>
         <option value="May">🔥 May (Fiery Flamingo)</option>
         <option value="Julie">🏆 Julie (Champion Flamingo)</option>
@@ -524,7 +506,7 @@
         <option value="Scott">🕶️ Scott (Cool Flamingo)</option>
         <option value="Kelly">⭐ Kelly (Star Flamingo)</option>
         <option value="Eboni">✨ Eboni (Sparkle Flamingo)</option>
-        <option value="Tre">💪 Tre (Power Flamingo)</option>
+        <option value="Tre">💪🏿 Tre (Power Flamingo)</option>
         <option value="Dae">🚀 Dae (Rocket Flamingo)</option>
         <option value="Nicolle">🌸 Nicolle (Bloom Flamingo)</option>
         <option value="Dominque">🎯 Dominque (Target Flamingo)</option>
@@ -569,7 +551,7 @@
       { name: "Marcus", persona: "Royal Flamingo", avatar: "👑", steps: 0, streak: 0 },
       { name: "Julie", persona: "Champion Flamingo", avatar: "🏆", steps: 0, streak: 0 },
       { name: "Kelly", persona: "Star Flamingo", avatar: "⭐", steps: 0, streak: 0 },
-      { name: "Tre", persona: "Power Flamingo", avatar: "💪", steps: 0, streak: 0 },
+      { name: "Tre", persona: "Power Flamingo", avatar: "💪🏿", steps: 0, streak: 0 },
       { name: "Dae", persona: "Rocket Flamingo", avatar: "🚀", steps: 0, streak: 0 },
       { name: "Nicolle", persona: "Bloom Flamingo", avatar: "🌸", steps: 0, streak: 0 },
       { name: "Jan", persona: "Stride Flamingo", avatar: "🏃", steps: 0, streak: 0 },
@@ -620,6 +602,163 @@
       input.value = current + val;
     }
 
+    const FLAMINGO_MAP = {
+      "Hannah": { persona: "Speedy Flamingo", avatar: "⚡" },
+      "May": { persona: "Fiery Flamingo", avatar: "🔥" },
+      "Lula": { persona: "Sunny Flamingo", avatar: "🌺" },
+      "Scott": { persona: "Cool Flamingo", avatar: "🕶️" },
+      "Eboni": { persona: "Sparkle Flamingo", avatar: "✨" },
+      "Marcus": { persona: "Royal Flamingo", avatar: "👑" },
+      "Julie": { persona: "Champion Flamingo", avatar: "🏆" },
+      "Kelly": { persona: "Star Flamingo", avatar: "⭐" },
+      "Tre": { persona: "Power Flamingo", avatar: "💪🏿" },
+      "Dae": { persona: "Rocket Flamingo", avatar: "🚀" },
+      "Nicolle": { persona: "Bloom Flamingo", avatar: "🌸" },
+      "Jan": { persona: "Stride Flamingo", avatar: "🏃" },
+      "Dominque": { persona: "Target Flamingo", avatar: "🎯" },
+      "Robin": { persona: "Garden Flamingo", avatar: "🌿" }
+    };
+
+        let audioCtx = null;
+    function playSparkleSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // Sparkly power-up ascending arpeggio notes
+        const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+          
+          gain.gain.setValueAtTime(0, now + idx * 0.04);
+          gain.gain.linearRampToValueAtTime(0.12, now + idx * 0.04 + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 0.16);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(now + idx * 0.04);
+          osc.stop(now + idx * 0.04 + 0.18);
+        });
+
+        // Sparkle shimmer overtone at apex
+        const shimmer = audioCtx.createOscillator();
+        const sGain = audioCtx.createGain();
+        shimmer.type = 'triangle';
+        shimmer.frequency.setValueAtTime(2093.00, now + 0.20);
+        sGain.gain.setValueAtTime(0.08, now + 0.20);
+        sGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        shimmer.connect(sGain);
+        sGain.connect(audioCtx.destination);
+        shimmer.start(now + 0.20);
+        shimmer.stop(now + 0.48);
+      } catch (err) {
+        console.log('Audio feedback unavailable:', err);
+      }
+    }
+
+    function playSpringBoingSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+
+        // Cartoon spring boing: carrier triangle oscillator modulated by rapid pitch wobble
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle'; // rich bouncy metallic spring tone
+        
+        // Pitch envelope: shoots up then wobbles (boiii-ing!)
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(360, now + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(560, now + 0.24);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.32);
+        osc.frequency.exponentialRampToValueAtTime(460, now + 0.40);
+
+        // Amplitude envelope: snappy spring attack, then bouncy ring-out
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(0.20, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.45);
+
+        // Subtle whimsical sparkle pop at the tail
+        const pop = audioCtx.createOscillator();
+        const popGain = audioCtx.createGain();
+        pop.type = 'sine';
+        pop.frequency.setValueAtTime(1760, now + 0.10);
+        popGain.gain.setValueAtTime(0, now + 0.10);
+        popGain.gain.linearRampToValueAtTime(0.08, now + 0.12);
+        popGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+        pop.connect(popGain);
+        popGain.connect(audioCtx.destination);
+        pop.start(now + 0.10);
+        pop.stop(now + 0.34);
+      } catch (err) {
+        console.log('Audio feedback unavailable:', err);
+      }
+    }
+
+    const realFlamingoAudio = new Audio('flamingo_honk.m4a');
+    realFlamingoAudio.preload = 'auto';
+
+    // Preload & unlock on mobile touch/click
+    document.addEventListener('touchstart', () => { realFlamingoAudio.load(); }, { once: true });
+    document.addEventListener('click', () => { realFlamingoAudio.load(); }, { once: true });
+
+    const TINNYROSE_QUOTES = [
+      "HONK! 🦩 Even if you start late, as long as you never give up, keep going!",
+      "HONK! 🦩 Madam TinnyRose has spoken from the grill!",
+      "HONK! 🦩 River City strides! Keep the flock moving today!",
+      "HONK! 🦩 58,000 steps at 3308? Madam TinnyRose approves!",
+      "HONK! 🦩 Crisp Richmond air and fresh strides—perfection!",
+      "HONK! 🦩 Every single step lifts the flock closer to our community goal!",
+      "HONK! 🦩 Another walk in the books for the Flamboyance!"
+    ];
+
+    function cycleTinnyRoseCheer() {
+      try {
+        realFlamingoAudio.currentTime = 0;
+        const p = realFlamingoAudio.play();
+        if (p !== undefined) {
+          p.catch(err => console.log('Audio playback prevented:', err));
+        }
+      } catch (err) {
+        console.log('Playback error:', err);
+      }
+
+      const quote = TINNYROSE_QUOTES[Math.floor(Math.random() * TINNYROSE_QUOTES.length)];
+      const bubble = document.getElementById("mascot-speech");
+      if (bubble) {
+        bubble.innerHTML = `“${quote}”`;
+        localStorage.setItem("last_tinnyrose_speech", bubble.innerHTML);
+      }
+    }
+
+    function restoreLastSpeech() {
+      const saved = localStorage.getItem("last_tinnyrose_speech");
+      if (saved) {
+        const bubble = document.getElementById("mascot-speech");
+        if (bubble) bubble.innerHTML = saved;
+      }
+    }
+
     function renderApp(usersToRender) {
       const users = [...(usersToRender || currentUsers)];
       users.sort((a, b) => b.steps - a.steps);
@@ -637,10 +776,10 @@
         row.className = "leaderboard-item";
         row.innerHTML = `
           <div class="rank-num">${rankMedal}</div>
-          <div class="avatar">${u.avatar}</div>
+          <div class="avatar">${(FLAMINGO_MAP[u.name] ? FLAMINGO_MAP[u.name].avatar : u.avatar) || "🦩"}</div>
           <div class="user-info">
             <div class="user-name">${u.name}</div>
-            <div class="user-persona">${u.persona || 'Flamingo'} • ${miles} miles</div>
+            <div class="user-persona">${u.persona || (FLAMINGO_MAP[u.name] ? FLAMINGO_MAP[u.name].persona : "Flamingo")} • ${miles} miles</div>
           </div>
           <div class="score-block">
             <div class="score-steps">${u.steps.toLocaleString()}</div>
@@ -678,6 +817,7 @@
 
       const user = currentUsers.find(u => u.name === name);
       if (user) {
+        playSparkleSound();
         user.steps += stepsToAdd;
         user.streak = (user.streak || 0) + 1;
         saveLocalUsers(currentUsers);
@@ -688,6 +828,11 @@
         const toast = document.getElementById("toast");
         toast.innerText = `🎉 Added ${stepsToAdd.toLocaleString()} steps for ${name}! ${cheer}`;
         toast.classList.add("show");
+        const bubble = document.getElementById("mascot-speech");
+        if (bubble) {
+          bubble.innerHTML = `“<span>${name}</span> just logged ${stepsToAdd.toLocaleString()} steps! ${cheer}”`;
+          localStorage.setItem("last_tinnyrose_speech", bubble.innerHTML);
+        }
 
         try {
           await fetch(FIREBASE_DB_URL, {
@@ -703,31 +848,31 @@
       }
     }
 
-    function triggerConfetti() {
+        function triggerConfetti() {
       if (typeof confetti === 'function') {
-        confetti({ zIndex: 99999, particleCount: 150, spread: 80, origin: { y: 0.6 } });
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         setTimeout(() => {
-          confetti({ zIndex: 99999, particleCount: 80, angle: 60, spread: 65, origin: { x: 0, y: 0.7 } });
-          confetti({ zIndex: 99999, particleCount: 80, angle: 120, spread: 65, origin: { x: 1, y: 0.7 } });
-        }, 250);
+          confetti({ particleCount: 80, angle: 60, spread: 60, origin: { x: 0 } });
+          confetti({ particleCount: 80, angle: 120, spread: 60, origin: { x: 1 } });
+        }, 300);
         setTimeout(() => {
-          confetti({ zIndex: 99999, particleCount: 100, spread: 100, origin: { y: 0.5 } });
-        }, 500);
+          confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 } });
+        }, 700);
       }
     }
 
-        function openCelebration() {
+    function openCelebration() {
       document.getElementById("celebration-modal").classList.add("active");
       triggerConfetti();
     }
 
     function closeCelebration() {
       document.getElementById("celebration-modal").classList.remove("active");
-      localStorage.setItem("seen_week3_celebration", "true");
+      localStorage.setItem("seen_celebration_week2_official", "true");
     }
 
     function checkSundayCelebration() {
-      const seen = localStorage.getItem("seen_week3_celebration");
+      const seen = localStorage.getItem("seen_celebration_week2_official");
       const today = new Date();
       if (!seen) {
         document.getElementById("celebration-modal").classList.add("active");
@@ -740,7 +885,7 @@
     syncFromCloud();
     setInterval(syncFromCloud, 15000);
     window.addEventListener("focus", syncFromCloud);
-    checkSundayCelebration();
+    setTimeout(checkSundayCelebration, 400);
   </script>
 </body>
 </html>
