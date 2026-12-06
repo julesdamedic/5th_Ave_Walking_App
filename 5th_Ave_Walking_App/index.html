@@ -429,26 +429,26 @@
       <div class="cel-avatar">
         <img src="madam_tinnyrose_wearing_kicks.png" alt="Madam TinnyRose">
       </div>
-      <div class="cel-tag">🧳 MADAM TINNYROSE HAS PACKED HER BAGS! 🌹</div>
-      <div class="cel-title" id="cel-headline">Week 3 Concluded! New Porch Home Announced!</div>
+      <div class="cel-tag">🏆 WEEK 4 OFFICIAL WINNERS • NOV 29 – DEC 5, 2026 🌹</div>
+      <div class="cel-title" id="cel-headline">Week 4 (Nov 29 – Dec 5, 2026) Results! Madam TinnyRose Stays with Scott!</div>
 
       <div class="cel-podium">
         <div class="cel-row">
           <div class="cel-row-left">🥇 1st Place (Grand Champion)</div>
-          <div class="cel-row-right" id="cel-first-place">Scott (Cool Flamingo 🕶️ • 79,477 steps)</div>
+          <div class="cel-row-right" id="cel-first-place">Scott (Cool Flamingo 🕶️ • 86,796 steps)</div>
         </div>
         <div class="cel-row">
           <div class="cel-row-left">🥈 2nd Place</div>
-          <div class="cel-row-right" id="cel-second-place">May (Fiery Flamingo 🔥 • 43,834 steps)</div>
+          <div class="cel-row-right" id="cel-second-place">May (Fiery Flamingo 🔥 • 78,277 steps)</div>
         </div>
         <div class="cel-row">
           <div class="cel-row-left">🥉 3rd Place</div>
-          <div class="cel-row-right" id="cel-third-place">Marcus (Royal Flamingo 👑 • 36,265 steps)</div>
+          <div class="cel-row-right" id="cel-third-place">Hannah (Speedy Flamingo ⚡ • 73,123 steps)</div>
         </div>
         
       </div>
 
-      <button class="btn-celebrate" onclick="closeCelebration()">START WEEK 4 OF STRIDING! 🚀</button>
+      <button class="btn-celebrate" onclick="closeCelebration()">START WEEK 5 OF STRIDING! 🚀</button>
     </div>
   </div>
 
@@ -470,7 +470,7 @@
       </div>
     <div style="display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 12px;">
         <button type="button" onclick="cycleTinnyRoseCheer()" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f141e; border: none; font-size: 11px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35); display: inline-flex; align-items: center; gap: 4px;">📣 TAP FOR A CHEER ✨</button>
-        <button type="button" onclick="openCelebration()" style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🏆 REPLAY WEEK 3 WINNERS 🎉</button>
+        <button type="button" onclick="openCelebration()" style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; padding: 6px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">🏆 REPLAY WEEK 4 WINNERS (NOV 29 – DEC 5) 🎉</button>
       </div>
     </div>
   </div>
@@ -484,7 +484,7 @@
       <div class="progress-bar-fill" id="community-bar" style="width: 0%;"></div>
     </div>
     <div class="community-meta">
-      <span id="active-walkers-count">14 Flamingos in the Flock</span>
+      <span id="active-walkers-count">15 Flamingos in the Flock</span>
       <span>GOAL: 350,000 STEPS</span>
       <span id="pct-goal">0%</span>
     </div>
@@ -500,6 +500,7 @@
       <label>1. Select Your Name</label>
             <select id="user-select">
         <option value="Marcus">👑 Marcus (Royal Flamingo)</option>
+        <option value="Marshawn">🤴🏿 Marshawn (Prince Flamingo)</option>
         <option value="May">🔥 May (Fiery Flamingo)</option>
         <option value="Julie">🏆 Julie (Champion Flamingo)</option>
         <option value="Hannah">⚡ Hannah (Speedy Flamingo)</option>
@@ -549,6 +550,7 @@
       { name: "May", persona: "Fiery Flamingo", avatar: "🔥", steps: 0, streak: 0 },
       { name: "Eboni", persona: "Sparkle Flamingo", avatar: "✨", steps: 0, streak: 0 },
       { name: "Marcus", persona: "Royal Flamingo", avatar: "👑", steps: 0, streak: 0 },
+      { name: "Marshawn", persona: "Prince Flamingo", avatar: "🤴🏿", steps: 0, streak: 0 },
       { name: "Julie", persona: "Champion Flamingo", avatar: "🏆", steps: 0, streak: 0 },
       { name: "Kelly", persona: "Star Flamingo", avatar: "⭐", steps: 0, streak: 0 },
       { name: "Tre", persona: "Power Flamingo", avatar: "💪🏿", steps: 0, streak: 0 },
@@ -580,6 +582,8 @@
       localStorage.setItem("culdesac_walking_users_v7", JSON.stringify(users));
     }
 
+    const FIREBASE_WINNER_URL = "https://fifth-ave-walking-club-default-rtdb.firebaseio.com/latest_winner.json";
+
     async function syncFromCloud() {
       try {
         const res = await fetch(FIREBASE_DB_URL);
@@ -593,6 +597,54 @@
         }
       } catch (err) {
         console.warn("Using local cache:", err);
+      }
+
+      // Automatically sync latest winner board dynamically from Firebase
+      try {
+        const resW = await fetch(FIREBASE_WINNER_URL);
+        if (resW.ok) {
+          const winData = await resW.json();
+          if (winData && winData.week) {
+            updateWinnersBoard(winData);
+          }
+        }
+      } catch (errW) {
+        console.warn("Winner sync error:", errW);
+      }
+    }
+
+    let activeWeekNum = 4;
+    function updateWinnersBoard(data) {
+      if (!data) return;
+      activeWeekNum = data.week || 4;
+      const tag = document.querySelector(".cel-tag");
+      if (tag && data.dates) tag.innerText = `🏆 WEEK ${data.week} OFFICIAL WINNERS • ${data.dates} 🌹`;
+
+      const headline = document.getElementById("cel-headline");
+      if (headline && data.dates) {
+        const champ = data.porchResidence ? `Madam TinnyRose on ${data.porchResidence}!` : "New Porch Home Announced!";
+        headline.innerText = `Week ${data.week} (${data.dates}) Results! ${champ}`;
+      }
+
+      if (data.firstPlace) document.getElementById("cel-first-place").innerText = data.firstPlace;
+      if (data.secondPlace) document.getElementById("cel-second-place").innerText = data.secondPlace;
+      if (data.thirdPlace) document.getElementById("cel-third-place").innerText = data.thirdPlace;
+
+      const replayBtn = document.querySelector("button[onclick='openCelebration()']");
+      if (replayBtn && data.dates) {
+        replayBtn.innerText = `🏆 REPLAY WEEK ${data.week} WINNERS (${data.dates}) 🎉`;
+      }
+
+      const startBtn = document.querySelector(".btn-celebrate");
+      if (startBtn) {
+        startBtn.innerText = `START WEEK ${data.week + 1} OF STRIDING! 🚀`;
+      }
+
+      // Check if user has seen this specific week's celebration
+      const seenKey = `seen_celebration_week_${data.week}_official`;
+      if (!localStorage.getItem(seenKey)) {
+        document.getElementById("celebration-modal").classList.add("active");
+        triggerConfetti();
       }
     }
 
@@ -609,6 +661,7 @@
       "Scott": { persona: "Cool Flamingo", avatar: "🕶️" },
       "Eboni": { persona: "Sparkle Flamingo", avatar: "✨" },
       "Marcus": { persona: "Royal Flamingo", avatar: "👑" },
+      "Marshawn": { persona: "Prince Flamingo", avatar: "🤴🏿" },
       "Julie": { persona: "Champion Flamingo", avatar: "🏆" },
       "Kelly": { persona: "Star Flamingo", avatar: "⭐" },
       "Tre": { persona: "Power Flamingo", avatar: "💪🏿" },
@@ -795,6 +848,28 @@
       document.getElementById("community-bar").style.width = pct + "%";
       document.getElementById("pct-goal").innerText = pct + "% of Goal";
       document.getElementById("active-walkers-count").innerText = users.filter(u => u.steps > 0).length + " Flamingos in the Flock";
+      updateUserSelectDropdown(users);
+    }
+
+    function updateUserSelectDropdown(users) {
+      const select = document.getElementById("user-select");
+      if (!select) return;
+      const currentSelected = select.value;
+      select.innerHTML = "";
+      // Put Royal Family (Marcus & Marshawn) first, then alphabetical
+      const royal = users.filter(u => u.name === "Marcus" || u.name === "Marshawn");
+      const others = users.filter(u => u.name !== "Marcus" && u.name !== "Marshawn");
+      others.sort((a, b) => a.name.localeCompare(b.name));
+      const ordered = [...royal, ...others];
+      ordered.forEach(u => {
+        const opt = document.createElement("option");
+        opt.value = u.name;
+        const icon = (FLAMINGO_MAP[u.name] ? FLAMINGO_MAP[u.name].avatar : u.avatar) || "🦩";
+        const persona = (FLAMINGO_MAP[u.name] ? FLAMINGO_MAP[u.name].persona : u.persona) || "Flamingo";
+        opt.innerText = `${icon} ${u.name} (${persona})`;
+        if (u.name === currentSelected) opt.selected = true;
+        select.appendChild(opt);
+      });
     }
 
     async function submitSteps() {
@@ -868,11 +943,11 @@
 
     function closeCelebration() {
       document.getElementById("celebration-modal").classList.remove("active");
-      localStorage.setItem("seen_celebration_week2_official", "true");
+      localStorage.setItem("seen_celebration_week_" + activeWeekNum + "_official", "true");
     }
 
     function checkSundayCelebration() {
-      const seen = localStorage.getItem("seen_celebration_week2_official");
+      const seen = localStorage.getItem("seen_celebration_week4_official");
       const today = new Date();
       if (!seen) {
         document.getElementById("celebration-modal").classList.add("active");
