@@ -582,6 +582,8 @@
       localStorage.setItem("culdesac_walking_users_v7", JSON.stringify(users));
     }
 
+    const FIREBASE_WINNER_URL = "https://fifth-ave-walking-club-default-rtdb.firebaseio.com/latest_winner.json";
+
     async function syncFromCloud() {
       try {
         const res = await fetch(FIREBASE_DB_URL);
@@ -595,6 +597,54 @@
         }
       } catch (err) {
         console.warn("Using local cache:", err);
+      }
+
+      // Automatically sync latest winner board dynamically from Firebase
+      try {
+        const resW = await fetch(FIREBASE_WINNER_URL);
+        if (resW.ok) {
+          const winData = await resW.json();
+          if (winData && winData.week) {
+            updateWinnersBoard(winData);
+          }
+        }
+      } catch (errW) {
+        console.warn("Winner sync error:", errW);
+      }
+    }
+
+    let activeWeekNum = 4;
+    function updateWinnersBoard(data) {
+      if (!data) return;
+      activeWeekNum = data.week || 4;
+      const tag = document.querySelector(".cel-tag");
+      if (tag && data.dates) tag.innerText = `🏆 WEEK ${data.week} OFFICIAL WINNERS • ${data.dates} 🌹`;
+
+      const headline = document.getElementById("cel-headline");
+      if (headline && data.dates) {
+        const champ = data.porchResidence ? `Madam TinnyRose on ${data.porchResidence}!` : "New Porch Home Announced!";
+        headline.innerText = `Week ${data.week} (${data.dates}) Results! ${champ}`;
+      }
+
+      if (data.firstPlace) document.getElementById("cel-first-place").innerText = data.firstPlace;
+      if (data.secondPlace) document.getElementById("cel-second-place").innerText = data.secondPlace;
+      if (data.thirdPlace) document.getElementById("cel-third-place").innerText = data.thirdPlace;
+
+      const replayBtn = document.querySelector("button[onclick='openCelebration()']");
+      if (replayBtn && data.dates) {
+        replayBtn.innerText = `🏆 REPLAY WEEK ${data.week} WINNERS (${data.dates}) 🎉`;
+      }
+
+      const startBtn = document.querySelector(".btn-celebrate");
+      if (startBtn) {
+        startBtn.innerText = `START WEEK ${data.week + 1} OF STRIDING! 🚀`;
+      }
+
+      // Check if user has seen this specific week's celebration
+      const seenKey = `seen_celebration_week_${data.week}_official`;
+      if (!localStorage.getItem(seenKey)) {
+        document.getElementById("celebration-modal").classList.add("active");
+        triggerConfetti();
       }
     }
 
@@ -893,7 +943,7 @@
 
     function closeCelebration() {
       document.getElementById("celebration-modal").classList.remove("active");
-      localStorage.setItem("seen_celebration_week4_official", "true");
+      localStorage.setItem("seen_celebration_week_" + activeWeekNum + "_official", "true");
     }
 
     function checkSundayCelebration() {
